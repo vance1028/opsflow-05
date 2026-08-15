@@ -48,7 +48,7 @@ func annotate(op, id string, err error) error {
 	if !errors.Is(err, errs.ErrNotFound) {
 		return err
 	}
-	return &OpError{Op: op, ID: id, Err: fmt.Errorf("%s", err)}
+	return &OpError{Op: op, ID: id, Err: err}
 }
 
 // allowedTransitions is the work order state machine. The key is the current
