@@ -1,0 +1,26 @@
+Go result repository container validation
+task_id: 5
+task_type: diagnosis
+platform: linux/arm64
+image: gomark-task-5-arm64:324a7b78ba8e
+started_at: 2026-08-15T08:03:25.884Z
+finished_at: 2026-08-15T08:06:41.666Z
+status: pass
+
+===== command 1 =====
+phase: health_build
+$ docker run --rm --network none --platform linux/arm64 -e GOTOOLCHAIN=local -e GOPROXY=off -e GOSUMDB=off gomark-task-5-arm64:324a7b78ba8e bash -c set -euo pipefail
+echo "$ go version"
+go version
+cd '/app'
+echo "$ go build ./..."
+GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go build ./...
+cwd: D:\gogogo-master\gogogo-master\tmp\task-package-5-770c13ca-346c-4e04-8704-3f57bdfb333b\source
+actual_exit: 0
+--- stdout ---
+$ go version
+go version go1.22.12 linux/arm64
+$ go build ./...
+
+--- stderr ---
+

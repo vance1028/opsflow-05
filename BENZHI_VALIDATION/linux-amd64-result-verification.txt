@@ -1,0 +1,58 @@
+Go result repository container validation
+task_id: 5
+task_type: diagnosis
+platform: linux/amd64
+image: gomark-task-5-amd64:324a7b78ba8e
+started_at: 2026-08-15T08:03:09.160Z
+finished_at: 2026-08-15T08:03:25.821Z
+status: pass
+verification_1: expected_exit=1; actual_exit=1; matched=true; command=go test ./internal/api/ -run "TestRequestsForUnknownWorkOrdersAreReportedAsNotFound|TestDigestSkipsStaleWorkOrderIdentifiers|TestBatchDoesNotRetryJobsForUnknownWorkOrders|TestBatchRetriesTransientFailuresUntilTheyRunOut|TestBatchExecutesHealthyJobs" -count=1 -v
+
+===== command 1 =====
+phase: result_verification
+$ docker run --rm --network none --platform linux/amd64 --mount type=bind,source=D:\gogogo-master\gogogo-master\tmp\task-package-5-770c13ca-346c-4e04-8704-3f57bdfb333b\trusted-test.patch,target=/tmp/gomark-trusted-test.patch,readonly -e GOTOOLCHAIN=local -e GOPROXY=off -e GOSUMDB=off gomark-task-5-amd64:324a7b78ba8e bash -c set -o pipefail
+git apply --check /tmp/gomark-trusted-test.patch >/dev/null || exit 97
+git apply /tmp/gomark-trusted-test.patch >/dev/null || exit 98
+go test ./internal/api/ -run "TestRequestsForUnknownWorkOrdersAreReportedAsNotFound|TestDigestSkipsStaleWorkOrderIdentifiers|TestBatchDoesNotRetryJobsForUnknownWorkOrders|TestBatchRetriesTransientFailuresUntilTheyRunOut|TestBatchExecutesHealthyJobs" -count=1 -v
+cwd: D:\gogogo-master\gogogo-master\tmp\task-package-5-770c13ca-346c-4e04-8704-3f57bdfb333b\source
+actual_exit: 1
+--- stdout ---
+=== RUN   TestRequestsForUnknownWorkOrdersAreReportedAsNotFound
+=== RUN   TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/get
+    missing_reference_behavior_test.go:31: get on unknown work order: status = 500, want 404; body = {"detail":"get work order WO-9999: record not found"}
+=== RUN   TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/transition
+    missing_reference_behavior_test.go:31: transition on unknown work order: status = 500, want 404; body = {"detail":"transition work order WO-9999: record not found"}
+=== RUN   TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/assign
+    missing_reference_behavior_test.go:31: assign on unknown work order: status = 500, want 404; body = {"detail":"assign work order WO-9999: record not found"}
+=== RUN   TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/block
+    missing_reference_behavior_test.go:31: block on unknown work order: status = 500, want 404; body = {"detail":"block work order WO-9999: record not found"}
+=== RUN   TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/resume
+    missing_reference_behavior_test.go:31: resume on unknown work order: status = 500, want 404; body = {"detail":"resume work order WO-9999: record not found"}
+=== RUN   TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/label
+    missing_reference_behavior_test.go:31: label on unknown work order: status = 500, want 404; body = {"detail":"set label WO-9999: record not found"}
+=== RUN   TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/part
+    missing_reference_behavior_test.go:31: part on unknown work order: status = 500, want 404; body = {"detail":"add part WO-9999: record not found"}
+--- FAIL: TestRequestsForUnknownWorkOrdersAreReportedAsNotFound (0.00s)
+    --- FAIL: TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/get (0.00s)
+    --- FAIL: TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/transition (0.00s)
+    --- FAIL: TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/assign (0.00s)
+    --- FAIL: TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/block (0.00s)
+    --- FAIL: TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/resume (0.00s)
+    --- FAIL: TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/label (0.00s)
+    --- FAIL: TestRequestsForUnknownWorkOrdersAreReportedAsNotFound/part (0.00s)
+=== RUN   TestDigestSkipsStaleWorkOrderIdentifiers
+    missing_reference_behavior_test.go:44: digest with stale ids: status = 500, want 200; body = {"detail":"digest: get work order GHOST-1: record not found"}
+--- FAIL: TestDigestSkipsStaleWorkOrderIdentifiers (0.00s)
+=== RUN   TestBatchDoesNotRetryJobsForUnknownWorkOrders
+    missing_reference_behavior_test.go:102: outcome = "retry_exhausted", want permanent
+--- FAIL: TestBatchDoesNotRetryJobsForUnknownWorkOrders (0.00s)
+=== RUN   TestBatchRetriesTransientFailuresUntilTheyRunOut
+--- PASS: TestBatchRetriesTransientFailuresUntilTheyRunOut (0.00s)
+=== RUN   TestBatchExecutesHealthyJobs
+--- PASS: TestBatchExecutesHealthyJobs (0.00s)
+FAIL
+FAIL	opsflow/internal/api	0.004s
+FAIL
+
+--- stderr ---
+
